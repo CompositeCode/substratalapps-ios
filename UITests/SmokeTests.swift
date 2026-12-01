@@ -16,10 +16,16 @@ final class SmokeTests: XCTestCase {
         app.secureTextFields["Password"].typeText("demo-password")
         app.buttons["Sign in"].tap()
 
-        let code = app.textFields["6-digit code"]
-        // The Passwords "Save Password?" sheet (from the username/password content types) covers the form.
+        // The Passwords "Save Password?" sheet follows the sign-in, seconds later on a slow simulator, and covers
+        // the form. XCTest doesn't treat it as an interruption, so wait it out before touching the next screen.
         let notNow = app.buttons["Not Now"]
-        if notNow.waitForExistence(timeout: 3) { notNow.tap() }
+        if notNow.waitForExistence(timeout: 15) {
+            notNow.tap()
+            XCTAssertTrue(notNow.waitForNonExistence(timeout: 5))
+        }
+
+        let code = app.textFields["6-digit code"]
+        XCTAssertTrue(code.waitForExistence(timeout: 5))
         code.tap()
         code.typeText("123456")
         app.buttons["Verify"].tap()

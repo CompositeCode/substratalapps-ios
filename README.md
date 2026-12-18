@@ -66,7 +66,7 @@ Packages/SubstratalKit/       shared with the future macOS app
                               Capabilities, domain models, ScreenID (all 76 screens) and Route parsing, HelpCenter links
   SubstratalUI                theme (5 light + 5 dark), StatusBadge, IDChip, AccessRow, SecretRevealSheet, state views
 api-contract/                 the untouched upstream openapi.yaml, and CONTRACT.json (where it came from, its hash, its version)
-scripts/                      sync-openapi.sh, derive-openapi.py, generate-screen-ids.py
+scripts/                      sync-openapi.sh, derive-openapi.py, generate-screen-ids.py, run-device.sh
 UITests/                      smoke test against demo data
 ```
 

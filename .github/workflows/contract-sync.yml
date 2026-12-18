@@ -34,12 +34,17 @@ jobs:
           if git diff --quiet -- api-contract Packages/SubstratalKit/Sources; then
             echo "Contract and screens are current."; exit 0
           fi
-          branch="chore/contract-sync-$(date -u +%Y%m%d)"
+          # One fixed branch, so each run refreshes the same pull request instead of opening another.
+          branch="chore/contract-sync"
           version=$(python3 -c "import json;print(json.load(open('api-contract/CONTRACT.json'))['info_version'])")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
           git add api-contract Packages/SubstratalKit/Sources
           git commit -m "Sync API contract ($version) and screen registry"
-          git push --force-with-lease origin "$branch"
-          gh pr create --fill --base main --head "$branch" || gh pr edit "$branch" --body "Updated by the API contract sync workflow."
+          git push --force origin "$branch"
+          if [[ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]]; then
+            gh pr create --fill --base main --head "$branch"
+          else
+            gh pr edit "$branch" --title "Sync API contract ($version) and screen registry"
+          fi

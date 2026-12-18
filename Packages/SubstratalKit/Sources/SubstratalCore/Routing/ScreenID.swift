@@ -76,6 +76,7 @@ public enum ScreenID: String, CaseIterable, Identifiable, Sendable, Codable {
     case ntf05 = "NTF-05"
     case ntf06 = "NTF-06"
     case apl07 = "APL-07"
+    case apl08 = "APL-08"
     case glb01 = "GLB-01"
     case glb02 = "GLB-02"
     case glb03 = "GLB-03"
@@ -166,6 +167,7 @@ public enum ScreenID: String, CaseIterable, Identifiable, Sendable, Codable {
         case .ntf05: Info(title: "User — Notifications & devices", domain: "D13", route: "/admin/users/:userId/notifications", archetype: "tab", phase: "Phase 2", anchor: "ntf-05--user--notifications--devices")
         case .ntf06: Info(title: "Send notification", domain: "D13", route: "/admin/notifications/new", archetype: "form", phase: "Phase 2", anchor: "ntf-06--send-notification")
         case .apl07: Info(title: "Push credentials", domain: "D9", route: "/dev/apps/:appId/push", archetype: "tab", phase: "Phase 2", anchor: "apl-07--push-credentials")
+        case .apl08: Info(title: "Signing keys", domain: "D9", route: "/dev/apps/:appId/signing-keys", archetype: "tab", phase: "Phase 2", anchor: "apl-08--signing-keys")
         case .glb01: Info(title: "Command palette", domain: "G", route: "(overlay)", archetype: "overlay", phase: "MVP", anchor: "glb-01--command-palette")
         case .glb02: Info(title: "Manage hub", domain: "G", route: "/manage", archetype: "hub", phase: "MVP", anchor: "glb-02--manage-hub")
         case .glb03: Info(title: "System states", domain: "G", route: "(global)", archetype: "overlay", phase: "MVP", anchor: "glb-03--system-states")

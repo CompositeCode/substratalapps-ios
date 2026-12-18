@@ -63,7 +63,7 @@ App/                          the iOS app target
 Packages/SubstratalKit/       shared with the future macOS app
   SubstratalAPI               client generated from openapi.yaml at build time (swift-openapi-generator)
   SubstratalCore              middleware (version, auth + single-flight refresh, errors, idempotency), session, Keychain,
-                              Capabilities, domain models, ScreenID (all 75 screens) and Route parsing, HelpCenter links
+                              Capabilities, domain models, ScreenID (all 76 screens) and Route parsing, HelpCenter links
   SubstratalUI                theme (5 light + 5 dark), StatusBadge, IDChip, AccessRow, SecretRevealSheet, state views
 api-contract/                 the untouched upstream openapi.yaml, and CONTRACT.json (where it came from, its hash, its version)
 scripts/                      sync-openapi.sh, derive-openapi.py, generate-screen-ids.py
@@ -74,7 +74,7 @@ UITests/                      smoke test against demo data
 
 | Area | Status |
 |---|---|
-| Shell | iPhone: Home · Inbox · Orgs · Manage · Account (Manage hidden without rights). iPad (iOS 18+): sidebar with the full tree. Every one of the 75 routes resolves from deep links, `substratal://` and Universal Links. Unbuilt screens show a placeholder that links to their spec and help. |
+| Shell | iPhone: Home · Inbox · Orgs · Manage · Account (Manage hidden without rights). iPad (iOS 18+): sidebar with the full tree. Every one of the 76 routes resolves from deep links, `substratal://` and Universal Links. Unbuilt screens show a placeholder that links to their spec and help. |
 | Sign-in | AUTH-01, AUTH-02 (live: login, MFA, Keychain session restore, single-flight refresh, sign out, sign out everywhere) |
 | Administration | USR-01 (search, status filter, paging), USR-03 (overview, access with AccessRow), ROL-01/02, AUD-01/02 |
 | Developer | APL-01/03, KEY-01 (list, revoke), KEY-02 → KEY-03 (create, then a one-time secret reveal hidden from capture, with a 60 s local-only clipboard) |

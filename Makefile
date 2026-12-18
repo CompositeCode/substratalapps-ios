@@ -3,7 +3,7 @@ SIM ?= iPhone 17 Pro
 SPECS ?= https://specs.substratalapps.com/spec/
 XCODEBUILD = xcodebuild -project SubstratalHub.xcodeproj -scheme SubstratalHub -skipPackagePluginValidation
 
-.PHONY: project build test test-kit test-ui contract screens run-demo check
+.PHONY: project build test test-kit test-ui contract screens run-demo run-device check
 
 project:          ## Regenerate SubstratalHub.xcodeproj from project.yml
 	xcodegen generate
@@ -27,6 +27,9 @@ screens:          ## Regenerate ScreenID.swift from the specs (sibling checkout 
 
 run-demo:         ## Launch in the booted simulator with demo data, signed in
 	xcrun simctl launch booted com.substratalapps.hub -demo YES -autoSignIn YES
+
+run-device:       ## Build, install and launch on a connected iPhone/iPad (DEVICE="name or UDID", DEMO=1)
+	scripts/run-device.sh "$(DEVICE)"
 
 check:            ## Fail if the project, contract or screen registry is out of date
 	xcodegen generate --quiet && git diff --exit-code -- SubstratalHub.xcodeproj

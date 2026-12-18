@@ -46,6 +46,14 @@ struct AccountView: View {
                 Button { openURL(HelpCenter.whatsNew) } label: { Label("What's new", systemImage: "sparkles") }
             }
             Section("About") {
+                // BRAND.md: Settings › About shows the horizontal lockup and version. The asset swaps to its on-dark
+                // variant with the colour scheme; 44 pt tall keeps it above the 120 pt minimum width.
+                Image("Brand/BrandLockup")
+                    .resizable().scaledToFit()
+                    .frame(maxHeight: 44)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .accessibilityLabel("Substratal Apps")
                 LabeledContent("App version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")
                 LabeledContent("API", value: configuration.baseURL.host() ?? "")
                 LabeledContent("API version (Substratal-Version)", value: APIConfiguration.apiVersion)

@@ -6,7 +6,7 @@ struct RouteTests {
     @Test func everyHubScreenHasAUniqueRoute() {
         let routes = ScreenID.allCases.map(\.info.route).filter { $0.hasPrefix("/") }
         #expect(Set(routes).count == routes.count)
-        #expect(ScreenID.allCases.count == 75)
+        #expect(ScreenID.allCases.count == 76)
     }
 
     @Test func literalSegmentsBeatParameters() {

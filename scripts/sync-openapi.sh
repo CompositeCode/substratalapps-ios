@@ -52,4 +52,10 @@ except (OSError, ValueError):
 json.dump(record, open("api-contract/CONTRACT.json", "w"), indent=2)
 open("api-contract/CONTRACT.json", "a").write("\n")
 print(f"openapi.yaml {info_version}: {operations} operations, Substratal-Version {record['substratal_versions']}")
+
+# The Swift anchor states the same version, so contractVersion follows the contract.
+anchor = "Packages/SubstratalKit/Sources/SubstratalAPI/SubstratalAPI.swift"
+swift = open(anchor, encoding="utf-8").read()
+open(anchor, "w", encoding="utf-8").write(
+    re.sub(r'(openAPIDocumentVersion = )"[^"]*"', lambda m: f'{m.group(1)}"{info_version}"', swift))
 PY

@@ -1,5 +1,7 @@
 # Substratal Hub for iOS and iPadOS
 
+[![iOS build](https://github.com/CompositeCode/substratalapps-ios/actions/workflows/ios.yml/badge.svg?branch=main)](https://github.com/CompositeCode/substratalapps-ios/actions/workflows/ios.yml) ![Swift 6.0](https://img.shields.io/badge/Swift-6.0-F05138?logo=swift&logoColor=white) ![iOS 17.0+](https://img.shields.io/badge/iOS-17.0%2B-000000?logo=apple&logoColor=white) [![Last commit](https://img.shields.io/github/last-commit/CompositeCode/substratalapps-ios)](https://github.com/CompositeCode/substratalapps-ios/commits/main) [![Open issues](https://img.shields.io/github/issues/CompositeCode/substratalapps-ios)](https://github.com/CompositeCode/substratalapps-ios/issues)
+
 The native iOS/iPadOS client of the [Substratal Apps Platform API](https://compositecode.github.io/substratalapps.com/):
 the management app for the platform (users, access, roles, applications, API keys, webhooks, audit), and in time the
 full Substratal Hub for every user. It's built from the shared

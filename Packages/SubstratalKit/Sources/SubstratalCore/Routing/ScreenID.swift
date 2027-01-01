@@ -40,6 +40,7 @@ public enum ScreenID: String, CaseIterable, Identifiable, Sendable, Codable {
     case usr03 = "USR-03"
     case usr04 = "USR-04"
     case usr05 = "USR-05"
+    case usr06 = "USR-06"
     case acx01 = "ACX-01"
     case acx02 = "ACX-02"
     case acx03 = "ACX-03"
@@ -131,6 +132,7 @@ public enum ScreenID: String, CaseIterable, Identifiable, Sendable, Codable {
         case .usr03: Info(title: "User — Overview", domain: "D6", route: "/admin/users/:userId", archetype: "detail", phase: "MVP", anchor: "usr-03--user--overview")
         case .usr04: Info(title: "User — Sessions", domain: "D6", route: "/admin/users/:userId/sessions", archetype: "tab", phase: "MVP", anchor: "usr-04--user--sessions")
         case .usr05: Info(title: "Suspend user", domain: "D6", route: "/admin/users/:userId/suspend", archetype: "confirm", phase: "MVP", anchor: "usr-05--suspend-user")
+        case .usr06: Info(title: "Abuse review", domain: "D6", route: "/admin/users/abuse", archetype: "table", phase: "MVP", anchor: "usr-06--abuse-review")
         case .acx01: Info(title: "User — Access", domain: "D7", route: "/admin/users/:userId/access", archetype: "tab", phase: "MVP", anchor: "acx-01--user--access")
         case .acx02: Info(title: "Grant access", domain: "D7", route: "/admin/users/:userId/access/grant", archetype: "form", phase: "MVP", anchor: "acx-02--grant-access")
         case .acx03: Info(title: "Turn off / edit access", domain: "D7", route: "/admin/entitlements/:entId", archetype: "confirm", phase: "MVP", anchor: "acx-03--turn-off--edit-access")

@@ -1,10 +1,10 @@
 {
   "source": "https://compositecode.github.io/substratalapps.com/openapi.yaml",
-  "sha256": "24bac7fcbc8d6f45e2b7e998dc913cfb37f03a93bada36e72a072b9636c5a9de",
-  "info_version": "1.0.0-draft.36",
+  "sha256": "2073f086096c35b28ec3ca4eb1cb14a7b54c4f8cb9ffd764eca5412bd2165e6c",
+  "info_version": "1.0.0-draft.48",
   "substratal_versions": [
     "1"
   ],
-  "operations": 157,
-  "synced_at": "2026-12-18T18:01:34Z"
+  "operations": 162,
+  "synced_at": "2027-01-01T15:20:24Z"
 }
